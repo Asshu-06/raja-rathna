@@ -17,6 +17,7 @@ import ParallaxDivider from './components/ParallaxDivider'
 import fixedbgone from './assets/fixedbgone.jpeg'
 import fixedbgtwo from './assets/fixedbgtwo.jpeg'
 import fixedbgthree from './assets/fixedbgthree.jpeg'
+import fifthfixed from './assets/fifthfixed.png'
 
 function MainApp() {
   // stage: 'gate' | 'splash' | 'main'
@@ -64,9 +65,30 @@ function MainApp() {
   }
 
   useEffect(() => {
-    const onScroll = () => setShowScrollTop(window.scrollY > 400)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    let rafId = null
+    let lastVisible = window.scrollY > 400
+
+    const onScroll = () => {
+      if (rafId) return
+
+      rafId = requestAnimationFrame(() => {
+        rafId = null
+        const visible = window.scrollY > 400
+
+        if (visible !== lastVisible) {
+          lastVisible = visible
+          setShowScrollTop(visible)
+        }
+      })
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (rafId) cancelAnimationFrame(rafId)
+    }
   }, [])
 
   return (
@@ -215,7 +237,7 @@ function MainApp() {
             </ParallaxDivider>
 
             <LoveLetter />
-            <ParallaxDivider image="/boy.jpeg" height="380px">
+            <ParallaxDivider image={fifthfixed} height="380px">
               <div style={{ textAlign: 'center' }}>
                 <svg viewBox="0 0 40 36" width="36" height="32" fill="#d4af37" style={{ opacity: 0.85 }}>
                   <path d="M20 34C20 34 2 22 2 11C2 5.5 6.5 2 11 2C14.5 2 17.5 4 20 7C22.5 4 25.5 2 29 2C33.5 2 38 5.5 38 11C38 22 20 34 20 34Z"/>

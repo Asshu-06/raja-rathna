@@ -1,4 +1,4 @@
-import { useRef, useEffect, useContext, createContext } from 'react'
+import { useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 
 /**
@@ -58,7 +58,7 @@ export default function ParallaxDivider({ image, height = '420px', children }) {
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
         clipPath: 'inset(100% 0 0 0)',
-        zIndex: 5,          // above page bg, below content sections (zIndex 10)
+        zIndex: 5,
         pointerEvents: 'none',
         willChange: 'clip-path',
       }}
@@ -70,7 +70,6 @@ export default function ParallaxDivider({ image, height = '420px', children }) {
     <>
       {portalImage}
 
-      {/* In-flow slot */}
       <div
         ref={slotRef}
         style={{
@@ -81,7 +80,6 @@ export default function ParallaxDivider({ image, height = '420px', children }) {
           background: 'transparent',
         }}
       >
-        {/* Dark overlay for readability */}
         <div style={{
           position: 'absolute', inset: 0,
           background: 'rgba(8, 0, 4, 0.28)',
